@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Changes: Hip Hop, the Carceral State, and Safety Without Cages</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..600&display=swap" rel="stylesheet">
+<style>
+@property --pitch { syntax: '<length>'; inherits: false; initial-value: 46px; }
+:root{
+  --ink:#15172A; --slate:#4A4F6E; --concrete:#D8DAE0; --chalk:#F6F5F2;
+  --plum:#5B2A56; --gold:#F0B429; --gold-deep:#8A5A00;
+  --head:'Archivo','Arial Narrow',Arial,sans-serif;
+  --body:'Source Serif 4',Georgia,serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--body);font-size:1.125rem;line-height:1.7;background:var(--chalk);color:var(--ink)}
+body[data-page="home"],body[data-page="present"]{background:var(--ink);color:var(--chalk)}
+a{color:inherit;text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.skip{position:absolute;left:-999px;top:0;background:var(--gold);color:var(--ink);padding:.6rem 1rem;z-index:20;font-family:var(--head);font-weight:700}
+.skip:focus{left:0}
+
+/* header */
+.top{display:flex;flex-wrap:wrap;gap:.5rem 2rem;align-items:baseline;justify-content:space-between;padding:1rem clamp(1rem,4vw,3rem);border-bottom:2px solid currentColor;position:sticky;top:0;z-index:10;background:inherit}
+body[data-page="home"] .top,body[data-page="present"] .top{background:var(--ink)}
+body:not([data-page="home"]):not([data-page="present"]) .top{background:var(--chalk)}
+.brand{font-family:var(--head);font-stretch:62%;font-weight:800;font-size:1.35rem;text-decoration:none;letter-spacing:.01em}
+nav ul{display:flex;flex-wrap:wrap;gap:.25rem 1.4rem;list-style:none;margin:0;padding:0}
+nav a{font-family:var(--head);font-weight:600;font-size:1rem;text-decoration:none;padding:.25rem 0;border-bottom:3px solid transparent}
+nav a:hover{border-bottom-color:var(--gold)}
+nav a[aria-current="page"]{border-bottom-color:var(--gold)}
+
+/* layout */
+main{padding:0 clamp(1rem,4vw,3rem) 5rem}
+.page[hidden]{display:none}
+.wrap{max-width:68ch}
+.wide{max-width:1100px}
+h1,h2,h3{font-family:var(--head);line-height:1.02;margin:0}
+h1{font-weight:900;font-stretch:70%;font-size:clamp(2.6rem,8vw,6.2rem);letter-spacing:-.01em;margin:3rem 0 1.5rem}
+h1:focus{outline:none}
+h2{font-weight:800;font-stretch:78%;font-size:clamp(1.7rem,4vw,2.5rem);margin:3.5rem 0 1rem}
+h3{font-weight:700;font-size:1.25rem;margin:2rem 0 .5rem}
+p{margin:0 0 1.1rem}
+.lede{font-size:1.35rem;line-height:1.55}
+.byline{font-family:var(--head);font-weight:500;font-size:1rem;opacity:.8;margin:0 0 2rem}
+cite{font-style:normal;font-weight:600}
+
+/* home hero */
+.hero{position:relative;margin:0 calc(-1 * clamp(1rem,4vw,3rem));padding:0 clamp(1rem,4vw,3rem) 3rem;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(90deg,var(--slate) 0 18px,transparent 18px var(--pitch));
+  animation:open 2.8s .5s cubic-bezier(.65,0,.25,1) forwards}
+@keyframes open{0%{opacity:1}70%{opacity:1}100%{--pitch:700px;opacity:0;visibility:hidden}}
+.thesis{font-family:var(--head);font-weight:700;font-stretch:85%;font-size:clamp(1.4rem,3.2vw,2.2rem);line-height:1.2;max-width:30ch;margin:0 0 2rem;color:var(--gold)}
+.tour{list-style:none;margin:3rem 0 0;padding:0;border-top:2px solid var(--concrete)}
+.tour li{border-bottom:2px solid var(--concrete)}
+.tour a{display:grid;grid-template-columns:minmax(7rem,12rem) 1fr;gap:1rem;padding:1.1rem 0;text-decoration:none;align-items:baseline}
+.tour a:hover strong{color:var(--gold)}
+.tour strong{font-family:var(--head);font-weight:800;font-stretch:75%;font-size:2rem}
+@media(max-width:560px){.tour a{grid-template-columns:1fr;gap:.2rem}}
+
+/* present rail */
+body[data-page="present"] main{position:relative}
+body[data-page="present"] main::before{content:"";position:absolute;left:0;top:0;bottom:0;width:clamp(10px,1.6vw,22px);
+  background:repeating-linear-gradient(180deg,var(--slate) 0 10px,transparent 10px 22px)}
+/* future band */
+.sun{height:14px;background:linear-gradient(90deg,var(--gold),var(--plum));margin:0 calc(-1 * clamp(1rem,4vw,3rem))}
+
+/* timeline */
+.tl{margin:1.5rem 0 2.5rem}
+.tl-bar{display:flex;gap:0;border-top:3px solid var(--concrete);overflow-x:auto}
+.tl-bar button{flex:1 0 auto;min-width:5.5rem;background:none;border:0;color:inherit;font:inherit;font-family:var(--head);font-weight:700;font-size:1.05rem;padding:.9rem .6rem;text-align:left;cursor:pointer;border-top:6px solid transparent;margin-top:-3px}
+.tl-bar button[aria-selected="true"]{border-top-color:var(--gold);color:var(--gold)}
+.tl-bar button:hover{background:rgba(255,255,255,.07)}
+.tl-panel{min-height:9rem;padding:1rem 0}
+.tl-panel h3{margin-top:0;font-size:1.6rem}
+
+/* listening */
+.song{display:grid;gap:.5rem;border-left:6px solid var(--gold);padding:.4rem 0 .4rem 1rem;margin:1.2rem 0}
+.song strong{font-family:var(--head);font-size:1.15rem}
+.song iframe{width:100%;max-width:560px;aspect-ratio:16/9;border:0;background:#000}
+.btn{display:inline-block;font-family:var(--head);font-weight:700;font-size:1rem;background:var(--gold);color:var(--ink);padding:.7rem 1.1rem;border:0;text-decoration:none;cursor:pointer}
+.btn:hover{background:#ffd066}
+
+/* future scenarios */
+.sc-tabs{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}
+.sc-tabs button{font:inherit;font-family:var(--head);font-weight:700;font-size:1rem;background:transparent;color:var(--ink);border:2px solid var(--ink);padding:.6rem 1rem;cursor:pointer}
+.sc-tabs button[aria-selected="true"]{background:var(--ink);color:var(--chalk)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:0;border:2px solid var(--ink);margin:1rem 0 2rem}
+.split>div{padding:1.2rem 1.4rem}
+.split>div:first-child{background:var(--concrete)}
+.split>div:last-child{background:var(--gold)}
+.split h3{margin-top:0}
+@media(max-width:700px){.split{grid-template-columns:1fr}}
+
+/* pathway */
+fieldset{border:0;padding:0;margin:1.5rem 0}
+legend{font-family:var(--head);font-weight:800;font-size:1.4rem;margin-bottom:.8rem}
+.opt{display:flex;gap:.8rem;align-items:flex-start;padding:.8rem 1rem;border:2px solid var(--ink);margin:.5rem 0;cursor:pointer}
+.opt input{margin-top:.5rem;accent-color:var(--plum);width:1.1rem;height:1.1rem}
+.opt:has(input:checked){background:var(--plum);color:var(--chalk)}
+#step-out{margin-top:1rem;padding:1.2rem 1.4rem;border-left:8px solid var(--gold);background:var(--concrete);min-height:4rem}
+
+/* sources */
+.refs{padding-left:1.4rem}
+.refs li{margin:0 0 1rem;padding-left:.4rem}
+
+/* draft notes */
+.draft{display:none;font-family:var(--head);font-size:.95rem;background:#fff3c4;color:#3b2f00;border:2px dashed var(--gold-deep);padding:.6rem .9rem;margin:1rem 0;line-height:1.4}
+body.show-draft .draft{display:block}
+.draft-toggle{position:fixed;right:1rem;bottom:1rem;z-index:30;font-family:var(--head);font-weight:700;background:#fff3c4;color:#3b2f00;border:2px solid var(--gold-deep);padding:.5rem .8rem;cursor:pointer}
+
+footer{padding:2rem clamp(1rem,4vw,3rem);border-top:2px solid currentColor;font-family:var(--head);font-size:.95rem}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .hero::after{animation:none;display:none}
+}
+</style>
+</head>
+<body data-page="home">
+<a class="skip" href="#content">Skip to content</a>
+<noscript><p style="padding:1rem;background:#fff3c4;color:#000">This site needs JavaScript to switch between pages.</p></noscript>
+
+<header class="top">
+  <a class="brand" href="#/home">Changes</a>
+  <nav aria-label="Main">
+    <ul>
+      <li><a href="#/home">Home</a></li>
+      <li><a href="#/present">Present</a></li>
+      <li><a href="#/future">Future</a></li>
+      <li><a href="#/pathway">Pathway</a></li>
+      <li><a href="#/sources">Sources</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="content">
+
+<!-- HOME -->
+<section class="page" id="page-home" aria-labelledby="h-home">
+  <div class="hero">
+    <h1 id="h-home" tabindex="-1">Changes: Hip Hop, the Carceral State, and Safety Without Cages</h1>
+    <p class="byline">Jake Tempesta &middot; WGS 101: Issues in Feminism &middot; Feminist Futures Digital Project &middot; Fall 2026</p>
+    <p class="thesis">Hip hop, from Tupac to Biggie, exposes how the carceral state descended from slavery criminalizes Black life, and an abolition feminist future answers it with care, resources, and community accountability instead of police and prisons.</p>
+    <div class="draft">Thesis is your one-sentence thesis from the form. Rewrite it in your own words.</div>
+  </div>
+  <div class="wrap">
+    <p class="lede">This site moves from critique to imagination. Start in the present, then step into the future, then see how we get there.</p>
+  </div>
+  <ul class="tour wide">
+    <li><a href="#/present"><strong>Present</strong><span>The issue and the critique: who the carceral state punishes, and how hip hop tells the story.</span></a></li>
+    <li><a href="#/future"><strong>Future</strong><span>What safety looks like when care replaces punishment.</span></a></li>
+    <li><a href="#/pathway"><strong>Pathway</strong><span>What must change, and one first step you can take.</span></a></li>
+    <li><a href="#/sources"><strong>Sources</strong><span>Readings, songs, and credits.</span></a></li>
+  </ul>
+</section>
+
+<!-- PRESENT -->
+<section class="page" id="page-present" aria-labelledby="h-present" hidden>
+  <div class="wrap">
+    <h1 id="h-present" tabindex="-1">The Present: Safety That Punishes</h1>
+
+    <h2>The issue</h2>
+    <p class="lede">The United States treats police and prisons as the answer to harm. For Black women and poor communities, they often become the harm: arrest for surviving.</p>
+    <p>In her 1978 essay &ldquo;Women in Prison: How We Are,&rdquo; Assata Shakur describes women at Rikers Island jailed for petty theft, hustling, and drug charges because jobs were scarce and welfare was not enough to live on. <cite>Dillon</cite> reads her essay as a Black feminist account of how the neoliberal-carceral state works, and argues that slavery&rsquo;s logics still shape the present.</p>
+    <div class="draft">Draft from Dillon (2012), pp. 113&ndash;117. Add a current statistic and who is affected today, with a source, so &ldquo;why it matters now&rdquo; has data behind it.</div>
+
+    <h2>The critique</h2>
+    <p>A feminist analysis asks whose experience counts. Shakur&rsquo;s account puts imprisoned women of color at the center, and shows how gender, race, and class meet in the cell. Several systems of power hold it in place:</p>
+    <ul>
+      <li><strong>Racism rooted in the afterlife of slavery.</strong> <cite>Dillon</cite>, drawing on Saidiya Hartman, argues the prison carries slavery forward rather than leaving it behind.</li>
+      <li><strong>Patriarchy.</strong> Shakur notes that many women in prison were abused by men and charged as accessories to crimes men committed.</li>
+      <li><strong>Capitalism.</strong> Poverty and a missing safety net turn survival into a crime.</li>
+      <li><strong>The state.</strong> Police, courts, and prisons carry the punishment out.</li>
+    </ul>
+    <p>In 1966 the <cite>Black Panther Party&rsquo;s Ten-Point Program</cite> already named policing as a threat to Black communities, alongside demands for housing and education.</p>
+    <div class="draft">Add one specific claim each from Ananda and Law here (I haven&rsquo;t read them yet) so you have three or more readings cited by author. Paste the Ten-Point text and I&rsquo;ll check this sentence against specific points.</div>
+
+    <h2>Hip hop as testimony</h2>
+    <p>The <cite>Columbia School of Social Work</cite> describes hip hop as rising out of poverty and discrimination in 1970s New York and as a force that challenged racism and police brutality. It names Public Enemy&rsquo;s &ldquo;Fight the Power&rdquo; and Tupac&rsquo;s &ldquo;Changes&rdquo; as examples.</p>
+    <p>Tupac connects directly to this history. His mother, Afeni Shakur, was a Black Panther, and Assata Shakur is his godmother. The Notorious B.I.G.&rsquo;s <em>Ready to Die</em> (1994) tells the survival economy Shakur describes in 1978 from inside it.</p>
+    <p>A feminist reading has to hold two things. Tupac&rsquo;s &ldquo;Keep Ya Head Up&rdquo; and &ldquo;Brenda&rsquo;s Got a Baby&rdquo; center Black women&rsquo;s struggles. Queen Latifah&rsquo;s &ldquo;U.N.I.T.Y.&rdquo; (named in the Columbia article) confronts street harassment and domestic violence. Hip hop also carries misogyny, and an abolition feminist future asks it to do better.</p>
+    <div class="draft">Verify before you present: Afeni Shakur as a Panther, Assata Shakur as Tupac&rsquo;s godmother, and the Biggie interpretation (that one is your argument, so say it in your own words).</div>
+
+    <h2>Timeline: from the Thirteenth Amendment to now</h2>
+    <p>Select a year.</p>
+    <div class="tl" id="timeline"></div>
+
+    <h2>Listen</h2>
+    <p>Songs referenced above. Pick a song to find it on YouTube.</p>
+    <div id="songs"></div>
+    <div class="draft">Tell me which songs you want embedded and I&rsquo;ll add the player. The buttons currently search YouTube.</div>
+  </div>
+</section>
+
+<!-- FUTURE -->
+<section class="page" id="page-future" aria-labelledby="h-future" hidden>
+  <div class="sun" aria-hidden="true"></div>
+  <div class="wrap">
+    <h1 id="h-future" tabindex="-1">The Future: Safety That Cares</h1>
+    <p class="lede">In a more just future, safety looks different for Black communities, especially Black women and young people. Housing, income, healthcare, and community crisis support replace arrest and jail.</p>
+
+    <h2>A day in that neighborhood</h2>
+    <p>Pick a situation to compare how it is handled today and how it could be handled.</p>
+    <div class="sc-tabs" role="tablist" aria-label="Situations" id="sc-tabs"></div>
+    <div id="sc-panel" role="tabpanel" aria-live="polite"></div>
+    <div class="draft">These scenarios are draft examples of the future. Swap in ones that fit your argument.</div>
+
+    <h2>Who has care, safety, resources, and voice</h2>
+    <p>Women who now take the legal risk of a survival crime have income and housing instead. Young people have studios, workshops, and mentors, like the hip hop programs the Columbia article describes. Artists tell stories of care, not only survival.</p>
+    <p>This is abolition feminism at work: building the relationships and resources that make harm less likely, not only punishing it afterward.</p>
+    <div class="draft">Connect this to a specific claim from Ananda or Law about abolition feminism once you send them.</div>
+  </div>
+</section>
+
+<!-- PATHWAY -->
+<section class="page" id="page-pathway" aria-labelledby="h-pathway" hidden>
+  <div class="sun" aria-hidden="true"></div>
+  <div class="wrap">
+    <h1 id="h-pathway" tabindex="-1">The Pathway: Building It</h1>
+
+    <h2>What must change</h2>
+    <p>How we respond to harm must change. We shift from asking <em>who should be punished</em> to asking <em>what does this person and this community need</em>. That is a change in structures (who answers a crisis), relationships (neighbors, schools, artists, social workers), and ways of thinking (who we call dangerous).</p>
+
+    <h2>Who does the work</h2>
+    <p>Community members, artists, students, and social workers. The Columbia article describes social workers and artists working together in movements and building community through workshops and mentorship.</p>
+
+    <fieldset>
+      <legend>Pick a first step</legend>
+      <label class="opt"><input type="radio" name="step" value="hiphop"><span><strong>Support hip hop programs and mentorship.</strong> Creative outlets, role models, and belonging for young people.</span></label>
+      <label class="opt"><input type="radio" name="step" value="restorative"><span><strong>Ask for restorative practices.</strong> Conflict handled through dialogue and accountability.</span></label>
+      <label class="opt"><input type="radio" name="step" value="reentry"><span><strong>Back reentry support.</strong> Housing, jobs, and mentorship for people coming home.</span></label>
+      <label class="opt"><input type="radio" name="step" value="story"><span><strong>Change the story.</strong> Start conversations about who we call dangerous.</span></label>
+    </fieldset>
+    <div id="step-out" aria-live="polite">Choose a step to see what it looks like.</div>
+    <div class="draft">My main suggestion is the first option (hip hop programs). Replace the action lines with specific local steps, like a named program or campus group.</div>
+  </div>
+</section>
+
+<!-- SOURCES -->
+<section class="page" id="page-sources" aria-labelledby="h-sources" hidden>
+  <div class="sun" aria-hidden="true"></div>
+  <div class="wrap">
+    <h1 id="h-sources" tabindex="-1">Sources</h1>
+    <h2>Works cited</h2>
+    <ol class="refs">
+      <li>Ananda. <em>Citation to add.</em></li>
+      <li>Black Panther Party. (1966). <em>Black Panther Party Ten-Point Program.</em> BlackPast. https://blackpast.org/african-american-history/black-panther-party-ten-point-program-1966/</li>
+      <li>Columbia School of Social Work. <em>50 years of hip hop: Exploring the transformative influence of hip hop in the field of social work.</em> https://socialwork.columbia.edu/news/50-years-hip-hop-exploring-transformative-influence-hip-hop-field-social-work</li>
+      <li>Dillon, S. (2012). Possessed by death: The neoliberal-carceral state, Black feminism, and the afterlife of slavery. <em>Radical History Review, 2012</em>(112), 113&ndash;125. https://doi.org/10.1215/01636545-1416196</li>
+      <li>Law. <em>Citation to add.</em></li>
+    </ol>
+    <h2>Music referenced</h2>
+    <p>Public Enemy, &ldquo;Fight the Power.&rdquo; Tupac Shakur, &ldquo;Changes,&rdquo; &ldquo;Keep Ya Head Up,&rdquo; and &ldquo;Brenda&rsquo;s Got a Baby.&rdquo; The Notorious B.I.G., <em>Ready to Die</em> (1994). Queen Latifah, &ldquo;U.N.I.T.Y.&rdquo;</p>
+    <h2>Credits</h2>
+    <p>Audio plays from YouTube and belongs to the artists and labels. This site uses no images. Typefaces: Archivo and Source Serif 4 (Google Fonts, SIL Open Font License).</p>
+    <div class="draft">Add the Ananda and Law citations, and the Columbia article&rsquo;s exact title and date. Add an AI-use note if your instructor requires one.</div>
+  </div>
+</section>
+</main>
+
+<footer>Jake Tempesta &middot; WGS 101 &middot; Denison University</footer>
+<button class="draft-toggle" id="draft-toggle" aria-pressed="false">Show draft notes</button>
+
+<script>
+(function(){
+  var pages=['home','present','future','pathway','sources'];
+  var titles={home:'Changes: Hip Hop, the Carceral State, and Safety Without Cages',present:'The Present',future:'The Future',pathway:'The Pathway',sources:'Sources'};
+  var base='Changes';
+  function route(){
+    var h=(location.hash||'#/home').replace('#/','');
+    if(pages.indexOf(h)<0)h='home';
+    pages.forEach(function(p){document.getElementById('page-'+p).hidden=(p!==h)});
+    document.body.setAttribute('data-page',h);
+    document.title=h==='home'?titles.home:titles[h]+' | '+base;
+    document.querySelectorAll('nav a').forEach(function(a){
+      if(a.getAttribute('href')==='#/'+h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+    });
+    window.scrollTo(0,0);
+    var hd=document.getElementById('h-'+h);if(hd&&window.__navd)hd.focus({preventScroll:true});
+    window.__navd=true;
+  }
+  window.addEventListener('hashchange',route);route();
+
+  /* generic tabs */
+  function tabs(listEl,items,render,label){
+    items.forEach(function(it,i){
+      var b=document.createElement('button');
+      b.setAttribute('role','tab');b.type='button';b.textContent=label(it);
+      b.setAttribute('aria-selected',i===0?'true':'false');
+      b.tabIndex=i===0?0:-1;
+      b.addEventListener('click',function(){sel(i,true)});
+      b.addEventListener('keydown',function(e){
+        var n=null;
+        if(e.key==='ArrowRight')n=(i+1)%items.length;
+        if(e.key==='ArrowLeft')n=(i-1+items.length)%items.length;
+        if(n!==null){e.preventDefault();sel(n,true)}
+      });
+      listEl.appendChild(b);
+    });
+    function sel(i,focus){
+      var bs=listEl.querySelectorAll('[role=tab]');
+      bs.forEach(function(b,j){b.setAttribute('aria-selected',j===i?'true':'false');b.tabIndex=j===i?0:-1});
+      if(focus)bs[i].focus();
+      render(items[i]);
+    }
+    sel(0,false);
+  }
+
+  /* timeline */
+  var events=[
+    {y:'1865',t:'The Thirteenth Amendment',x:'Slavery is abolished, except as punishment for a crime. That exception is where the afterlife of slavery meets the prison.'},
+    {y:'1966',t:'The Black Panther Party and its Ten-Point Program',x:'The Party names police brutality as a threat and demands housing, education, and freedom for Black people held in jails and prisons.'},
+    {y:'1978',t:'Assata Shakur, “Women in Prison: How We Are”',x:'Shakur describes women at Rikers jailed for survival crimes and compares prison to slavery and to the streets outside.'},
+    {y:'1994',t:'The Notorious B.I.G., Ready to Die',x:'A debut album about survival in a street economy, released as the prison boom was growing.'},
+    {y:'2012',t:'Stephen Dillon, “Possessed by Death”',x:'Dillon reads Shakur’s essay as Black feminist theory of the neoliberal-carceral state and the afterlife of slavery.'},
+    {y:'2023',t:'Hip hop at 50',x:'Columbia’s School of Social Work looks at hip hop’s role in challenging racism and police brutality and in building community.'}
+  ];
+  var tl=document.getElementById('timeline');
+  var bar=document.createElement('div');bar.className='tl-bar';bar.setAttribute('role','tablist');bar.setAttribute('aria-label','Timeline years');
+  var panel=document.createElement('div');panel.className='tl-panel';panel.setAttribute('role','tabpanel');panel.setAttribute('aria-live','polite');
+  tl.appendChild(bar);tl.appendChild(panel);
+  tabs(bar,events,function(e){panel.innerHTML='<h3></h3><p></p>';panel.querySelector('h3').textContent=e.y+': '+e.t;panel.querySelector('p').textContent=e.x},function(e){return e.y});
+
+  /* songs */
+  var songs=[
+    {t:'Changes',a:'Tupac Shakur',yt:''},
+    {t:'Keep Ya Head Up',a:'Tupac Shakur',yt:''},
+    {t:'Fight the Power',a:'Public Enemy',yt:''},
+    {t:'U.N.I.T.Y.',a:'Queen Latifah',yt:''}
+  ];
+  var sw=document.getElementById('songs');
+  songs.forEach(function(s){
+    var d=document.createElement('div');d.className='song';
+    var st=document.createElement('strong');st.textContent=s.t+' — '+s.a;d.appendChild(st);
+    if(s.yt){
+      var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+s.yt;f.title=s.t+' by '+s.a;f.loading='lazy';f.allow='encrypted-media;picture-in-picture';f.setAttribute('allowfullscreen','');d.appendChild(f);
+    }else{
+      var a=document.createElement('a');a.className='btn';a.target='_blank';a.rel='noopener';
+      a.href='https://www.youtube.com/results?search_query='+encodeURIComponent(s.a+' '+s.t);
+      a.textContent='Find on YouTube';a.setAttribute('aria-label','Find '+s.t+' by '+s.a+' on YouTube (opens in a new tab)');
+      d.appendChild(a);
+    }
+    sw.appendChild(d);
+  });
+
+  /* scenarios */
+  var sc=[
+    {n:'A neighbor in crisis',now:'Someone having a mental health crisis meets police, and the encounter can end in arrest or violence.',fut:'A trained crisis team of health workers and neighbors responds, and the person gets care and follow-up.'},
+    {n:'A fight between teens',now:'A fight at school or on the block becomes a criminal record.',fut:'A community circle brings the young people and families together to repair the harm, with mentors who stay involved.'},
+    {n:'A mother who cannot make rent',now:'She turns to hustling or petty theft to feed her kids and risks arrest, as the women in Shakur’s essay did.',fut:'Housing support and income mean survival is not a crime.'}
+  ];
+  var st=document.getElementById('sc-tabs'),sp=document.getElementById('sc-panel');
+  tabs(st,sc,function(c){
+    sp.innerHTML='<div class="split"><div><h3>Today</h3><p></p></div><div><h3>In the future</h3><p></p></div></div>';
+    var ps=sp.querySelectorAll('p');ps[0].textContent=c.now;ps[1].textContent=c.fut;
+  },function(c){return c.n});
+
+  /* first step */
+  var steps={
+    hiphop:'Find or start a hip hop workshop, studio night, or mentorship program for young people in your community. Volunteer, donate, or show up.',
+    restorative:'Ask your campus or a local school how it handles conflict, and whether it offers restorative circles. Request a training or a pilot.',
+    reentry:'Look up a reentry organization near you. Volunteer, donate, or help with housing and job leads for people coming home.',
+    story:'Share one song or reading from this site with someone and talk about who gets called dangerous, and why.'
+  };
+  document.querySelectorAll('input[name=step]').forEach(function(r){
+    r.addEventListener('change',function(){document.getElementById('step-out').textContent=steps[r.value]});
+  });
+
+  /* draft toggle */
+  var dt=document.getElementById('draft-toggle');
+  dt.addEventListener('click',function(){
+    var on=document.body.classList.toggle('show-draft');
+    dt.setAttribute('aria-pressed',on?'true':'false');
+    dt.textContent=on?'Hide draft notes':'Show draft notes';
+  });
+})();
+</script>
+</body>
+</html>
